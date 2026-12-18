@@ -1,13 +1,18 @@
 :root {
+  color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #e9edf7;
-  background: #0c1018;
+  color: #eef1f7;
+  background: #080d17;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --muted: #8d96a8;
-  --border: #252c39;
-  --surface: #009e69d8;
-  --accent: #f07adc;
+  --muted: #9aa5b7;
+  --border: #293244;
+  --surface: #111827;
+  --surface-raised: #151d2b;
+  --accent: #d7b779;
+  --accent-light: #edd49e;
+  --success: #79d4a9;
+  --danger: #ff9a9a;
 }
 
 * {
@@ -19,8 +24,9 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% -20%, rgb(101 127 180 / 12%), transparent 58%),
-    #0c1018;
+    radial-gradient(ellipse at 50% -18%, rgb(90 117 163 / 17%), transparent 58%),
+    radial-gradient(ellipse at 0% 50%, rgb(64 83 117 / 7%), transparent 42%),
+    #080d17;
 }
 
 button,
@@ -34,7 +40,7 @@ input {
 }
 
 .topbar {
-  height: 76px;
+  height: 78px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -45,28 +51,30 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: #f2f4fa;
-  font-family: inherit;
+  color: #f5f2eb;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 750;
   letter-spacing: -0.5px;
   text-decoration: none;
 }
 
 .brand-mark {
-  width: 31px;
-  height: 31px;
+  width: 33px;
+  height: 33px;
   display: grid;
   place-items: center;
-  border-radius: 9px;
-  color: #10170d;
-  background: var(--accent);
+  border: 1px solid rgb(237 212 158 / 42%);
+  border-radius: 10px;
+  color: #17130b;
+  background: linear-gradient(145deg, #edd49e, #c9a663);
+  box-shadow: 0 4px 16px rgb(215 183 121 / 17%);
   font-size: 18px;
 }
 
 .brand-light {
-  color: #a9b0bd;
-  font-weight: 500;
+  margin-left: 3px;
+  color: #aab3c1;
+  font-weight: 450;
 }
 
 .environment,
@@ -76,7 +84,8 @@ input {
   gap: 8px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  color: #a8b0be;
+  color: #aeb8c7;
+  background: rgb(255 255 255 / 2%);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -90,25 +99,25 @@ input {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px rgb(164 240 122 / 70%);
+  background: var(--success);
+  box-shadow: 0 0 10px rgb(121 212 169 / 65%);
 }
 
 main {
-  width: min(100%, 660px);
-  margin: 74px auto 60px;
+  width: min(100%, 680px);
+  margin: 76px auto 64px;
 }
 
 .intro {
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 
 .eyebrow {
   margin: 0 0 10px;
   color: var(--accent);
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.7px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
 }
 
 h1,
@@ -124,16 +133,18 @@ h2 {
 
 h1 {
   margin-bottom: 10px;
-  color: #f2f4fa;
-  font-size: clamp(30px, 5vw, 42px);
-  letter-spacing: -1.8px;
+  color: #f5f3ed;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 650;
+  letter-spacing: -2px;
+  line-height: 1.12;
 }
 
 .intro-copy,
 .card-description {
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .intro-copy {
@@ -143,34 +154,38 @@ h1 {
 .status-card,
 .order-card {
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgb(19 25 37 / 88%);
-  box-shadow: 0 18px 50px rgb(0 0 0 / 12%);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 3%), transparent 60%),
+    var(--surface);
+  box-shadow:
+    0 22px 65px rgb(0 0 0 / 24%),
+    inset 0 1px 0 rgb(255 255 255 / 3%);
 }
 
 .status-card {
-  min-height: 88px;
+  min-height: 92px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  gap: 15px;
+  padding: 19px 21px;
+  margin-bottom: 17px;
 }
 
 .status-icon {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(164 240 122 / 18%);
-  border-radius: 11px;
-  background: rgb(164 240 122 / 7%);
+  border: 1px solid rgb(215 183 121 / 24%);
+  border-radius: 12px;
+  background: rgb(215 183 121 / 8%);
 }
 
 .status-icon svg {
   width: 21px;
-  stroke: var(--accent);
+  stroke: var(--accent-light);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.7;
@@ -182,9 +197,10 @@ h1 {
 }
 
 .status-copy h2 {
-  margin-bottom: 3px;
-  color: #e9edf7;
+  margin-bottom: 4px;
+  color: #f0f2f7;
   font-size: 14px;
+  font-weight: 650;
   letter-spacing: -0.2px;
 }
 
@@ -198,29 +214,33 @@ h1 {
 }
 
 .health-badge {
-  padding: 6px 9px;
-  border: 1px solid #3a414e;
+  padding: 6px 10px;
+  border: 1px solid #3a4352;
   border-radius: 999px;
-  color: #aab2c0;
+  color: #b2bccb;
+  background: rgb(255 255 255 / 2%);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.8px;
 }
 
 .health-badge.online {
-  border-color: rgb(164 240 122 / 24%);
-  color: var(--accent);
-  background: rgb(164 240 122 / 6%);
+  border-color: rgb(121 212 169 / 27%);
+  color: var(--success);
+  background: rgb(121 212 169 / 7%);
 }
 
 .health-badge.offline {
-  border-color: rgb(255 128 128 / 24%);
-  color: #ff9a9a;
-  background: rgb(255 128 128 / 6%);
+  border-color: rgb(255 154 154 / 28%);
+  color: var(--danger);
+  background: rgb(255 154 154 / 7%);
 }
 
 .order-card {
-  padding: 25px;
+  padding: 27px;
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 3%), transparent 45%),
+    var(--surface-raised);
 }
 
 .card-heading {
@@ -231,27 +251,27 @@ h1 {
 }
 
 .card-heading .eyebrow {
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .card-heading h2 {
   margin-bottom: 0;
-  color: #f0f2f8;
-  font-size: 20px;
+  color: #f5f3ed;
+  font-size: 21px;
+  font-weight: 650;
   letter-spacing: -0.8px;
 }
 
 .method-pill {
   padding: 7px 10px;
-  color: #a8b0be;
-  font-family: inherit;
+  color: #c1c9d5;
   font-size: 10px;
   letter-spacing: 0;
   white-space: nowrap;
 }
 
 .card-description {
-  margin: 9px 0 23px;
+  margin: 10px 0 24px;
   font-size: 12px;
 }
 
@@ -261,57 +281,64 @@ form {
 
 label {
   margin-bottom: 8px;
-  color: #cbd1dd;
+  color: #d1d6e0;
   font-size: 12px;
   font-weight: 600;
 }
 
 input {
   width: 100%;
-  height: 44px;
-  padding: 0 13px;
-  margin-bottom: 18px;
-  border: 1px solid #303848;
-  border-radius: 8px;
+  height: 46px;
+  padding: 0 14px;
+  margin-bottom: 19px;
+  border: 1px solid #333e51;
+  border-radius: 9px;
   outline: none;
-  color: #eef1f8;
-  background: #0e141e;
+  color: #f0f2f7;
+  background: #0c1320;
   font-size: 13px;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
 input::placeholder {
-  color: #687284;
+  color: #7e899b;
+}
+
+input:hover {
+  border-color: #46536a;
 }
 
 input:focus {
-  border-color: #9cde79;
-  box-shadow: 0 0 0 3px rgb(164 240 122 / 10%);
+  border-color: var(--accent);
+  background: #0e1624;
+  box-shadow: 0 0 0 3px rgb(215 183 121 / 12%);
 }
 
 button {
-  min-height: 45px;
+  min-height: 47px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 0;
-  border-radius: 8px;
-  color: #141b11;
-  background: var(--accent);
+  border: 1px solid rgb(255 255 255 / 11%);
+  border-radius: 9px;
+  color: #17130b;
+  background: linear-gradient(135deg, #edd49e, #d2ae6c);
+  box-shadow: 0 7px 20px rgb(215 183 121 / 13%);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 750;
   cursor: pointer;
-  transition: background 150ms ease, transform 150ms ease;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 button:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #b6fb8c;
+  background: linear-gradient(135deg, #f3dfb3, #dfbf82);
+  box-shadow: 0 9px 24px rgb(215 183 121 / 23%);
 }
 
 button:focus-visible {
-  outline: 3px solid rgb(164 240 122 / 45%);
+  outline: 3px solid rgb(215 183 121 / 45%);
   outline-offset: 3px;
 }
 
@@ -337,16 +364,16 @@ button svg {
 }
 
 .feedback.success {
-  color: var(--accent);
+  color: var(--success);
 }
 
 .feedback.error {
-  color: #ff9a9a;
+  color: var(--danger);
 }
 
 .footnote {
   margin: 18px 0 0;
-  color: #737d8e;
+  color: #858fa0;
   font-size: 11px;
   text-align: center;
 }
@@ -357,15 +384,15 @@ button svg {
   }
 
   .topbar {
-    height: 64px;
+    height: 66px;
   }
 
   main {
-    margin-top: 48px;
+    margin-top: 50px;
   }
 
   .order-card {
-    padding: 20px 17px;
+    padding: 21px 17px;
   }
 
   .card-heading {
@@ -377,6 +404,15 @@ button svg {
   }
 
   .status-card {
-    padding: 15px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
