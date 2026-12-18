@@ -6,8 +6,8 @@
   text-rendering: optimizeLegibility;
   --muted: #8d96a8;
   --border: #252c39;
-  --surface: #131925;
-  --accent: #a4f07a;
+  --surface: #009e69d8;
+  --accent: #f07adc;
 }
 
 * {
