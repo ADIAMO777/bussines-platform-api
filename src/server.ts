@@ -4,6 +4,7 @@ import express from "express";
 const app = express();
 
 app.use(express.json());
+app.use(express.static("public"));
 
 app.get("/api/health", (req, res) => {
   return res.status(200).json({

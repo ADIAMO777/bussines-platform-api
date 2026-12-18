@@ -1,0 +1,382 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e9edf7;
+  background: #0c1018;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #8d96a8;
+  --border: #252c39;
+  --surface: #131925;
+  --accent: #a4f07a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgb(101 127 180 / 12%), transparent 58%),
+    #0c1018;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(100% - 48px, 1060px);
+  margin: 0 auto;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #f2f4fa;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #10170d;
+  background: var(--accent);
+  font-size: 18px;
+}
+
+.brand-light {
+  color: #a9b0bd;
+  font-weight: 500;
+}
+
+.environment,
+.method-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #a8b0be;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.environment {
+  padding: 8px 11px;
+}
+
+.environment-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgb(164 240 122 / 70%);
+}
+
+main {
+  width: min(100%, 660px);
+  margin: 74px auto 60px;
+}
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: inherit;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #f2f4fa;
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -1.8px;
+}
+
+.intro-copy,
+.card-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.intro-copy {
+  margin-bottom: 0;
+}
+
+.status-card,
+.order-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgb(19 25 37 / 88%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 12%);
+}
+
+.status-card {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.status-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(164 240 122 / 18%);
+  border-radius: 11px;
+  background: rgb(164 240 122 / 7%);
+}
+
+.status-icon svg {
+  width: 21px;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.status-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.status-copy h2 {
+  margin-bottom: 3px;
+  color: #e9edf7;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+
+.status-copy p {
+  margin-bottom: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.health-badge {
+  padding: 6px 9px;
+  border: 1px solid #3a414e;
+  border-radius: 999px;
+  color: #aab2c0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.health-badge.online {
+  border-color: rgb(164 240 122 / 24%);
+  color: var(--accent);
+  background: rgb(164 240 122 / 6%);
+}
+
+.health-badge.offline {
+  border-color: rgb(255 128 128 / 24%);
+  color: #ff9a9a;
+  background: rgb(255 128 128 / 6%);
+}
+
+.order-card {
+  padding: 25px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.card-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+.card-heading h2 {
+  margin-bottom: 0;
+  color: #f0f2f8;
+  font-size: 20px;
+  letter-spacing: -0.8px;
+}
+
+.method-pill {
+  padding: 7px 10px;
+  color: #a8b0be;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.card-description {
+  margin: 9px 0 23px;
+  font-size: 12px;
+}
+
+form {
+  display: grid;
+}
+
+label {
+  margin-bottom: 8px;
+  color: #cbd1dd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  margin-bottom: 18px;
+  border: 1px solid #303848;
+  border-radius: 8px;
+  outline: none;
+  color: #eef1f8;
+  background: #0e141e;
+  font-size: 13px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input::placeholder {
+  color: #687284;
+}
+
+input:focus {
+  border-color: #9cde79;
+  box-shadow: 0 0 0 3px rgb(164 240 122 / 10%);
+}
+
+button {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 8px;
+  color: #141b11;
+  background: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #b6fb8c;
+}
+
+button:focus-visible {
+  outline: 3px solid rgb(164 240 122 / 45%);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+button svg {
+  width: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.feedback {
+  min-height: 18px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.feedback.success {
+  color: var(--accent);
+}
+
+.feedback.error {
+  color: #ff9a9a;
+}
+
+.footnote {
+  margin: 18px 0 0;
+  color: #737d8e;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .page-shell {
+    width: min(100% - 32px, 1060px);
+  }
+
+  .topbar {
+    height: 64px;
+  }
+
+  main {
+    margin-top: 48px;
+  }
+
+  .order-card {
+    padding: 20px 17px;
+  }
+
+  .card-heading {
+    flex-direction: column;
+  }
+
+  .method-pill {
+    margin-top: -5px;
+  }
+
+  .status-card {
+    padding: 15px;
+  }
+}

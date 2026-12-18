@@ -2,8 +2,11 @@
 
 A starter Business Platform API built with Express and TypeScript.
 
+The Express server also serves a small browser interface for checking API health and submitting order requests.
+
 ## Current functionality
 
+- The web interface is available at `http://localhost:4000`.
 - `GET /api/health` returns a status message confirming that the API is running.
 - `POST /api/orders` accepts an order request with a `productId` and a positive integer `quantity`.
 
