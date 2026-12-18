@@ -22,3 +22,9 @@ npm run dev
 ```
 
 The server runs at `http://localhost:4000`.
+
+## Deploy on Netlify
+
+The `netlify.toml` configuration publishes the frontend from `public` and routes `/api/health` and `/api/orders` to Netlify Functions. Connect this repository to Netlify and trigger a deploy; Netlify will host the frontend and demo API together.
+
+Order requests are acknowledged but are not stored.
