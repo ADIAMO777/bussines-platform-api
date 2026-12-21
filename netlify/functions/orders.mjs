@@ -28,18 +28,21 @@ export const handler = async (event) => {
     };
   }
 
-  const siteID = process.env.NETLIFY_SITE_ID;
+  const siteID =
+    event.headers?.["x-nf-site-id"] || process.env.NETLIFY_SITE_ID;
   const token = process.env.NETLIFY_BLOBS_API_TOKEN;
   if (!siteID || !token) {
-    console.error(
-      "Order storage requires NETLIFY_SITE_ID and NETLIFY_BLOBS_API_TOKEN.",
-    );
+    const missingSettings = [
+      !siteID && "Netlify site ID",
+      !token && "NETLIFY_BLOBS_API_TOKEN",
+    ].filter(Boolean);
+    console.error(`Order storage is missing: ${missingSettings.join(", ")}.`);
     return {
       statusCode: 500,
       headers,
       body: JSON.stringify({
         success: false,
-        message: "Order storage is not configured.",
+        message: "Order storage is not configured. Check the Netlify environment settings.",
       }),
     };
   }

@@ -14,7 +14,7 @@ The Express server also serves a small browser interface for checking API health
 
 Orders are trimmed to the latest 30-day window. Local Express data is retained while the server process runs. Netlify deployments use Netlify Blobs for persistent storage.
 
-For strongly consistent Netlify order history, configure `NETLIFY_SITE_ID` and `NETLIFY_BLOBS_API_TOKEN` in the site's environment variables. The token must be a Netlify personal access token and must not be committed to the repository.
+For strongly consistent Netlify order history, configure `NETLIFY_BLOBS_API_TOKEN` in the site's environment variables. The function reads the site ID from Netlify's request headers, with `NETLIFY_SITE_ID` as an optional fallback. The token must be a Netlify personal access token and must not be committed to the repository.
 
 ## Run locally
 
