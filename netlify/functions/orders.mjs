@@ -1,4 +1,4 @@
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 import { randomUUID } from "node:crypto";
 
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
@@ -25,6 +25,7 @@ export const handler = async (event) => {
     };
   }
 
+  connectLambda(event);
   const store = getStore("business-platform-orders");
   if (event.httpMethod === "GET") {
     const orders = await readOrders(store);
