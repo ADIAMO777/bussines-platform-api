@@ -1,8 +1,11 @@
-import { connectLambda, getStore } from "@netlify/blobs";
+import { getStore } from "@netlify/blobs";
 import { randomUUID } from "node:crypto";
 
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-const headers = { "Content-Type": "application/json" };
+const headers = {
+  "Cache-Control": "no-store",
+  "Content-Type": "application/json",
+};
 
 async function readOrders(store) {
   const stored = await store.get("orders", { type: "json" });
@@ -25,11 +28,29 @@ export const handler = async (event) => {
     };
   }
 
-  connectLambda(event);
-  const store = getStore("business-platform-orders");
+  const siteID = process.env.NETLIFY_SITE_ID;
+  const token = process.env.NETLIFY_BLOBS_API_TOKEN;
+  if (!siteID || !token) {
+    console.error(
+      "Order storage requires NETLIFY_SITE_ID and NETLIFY_BLOBS_API_TOKEN.",
+    );
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({
+        success: false,
+        message: "Order storage is not configured.",
+      }),
+    };
+  }
+
+  const store = getStore({
+    name: "business-platform-orders",
+    siteID,
+    token,
+  });
   if (event.httpMethod === "GET") {
     const orders = await readOrders(store);
-    await store.setJSON("orders", orders);
     return {
       statusCode: 200,
       headers,
@@ -43,7 +64,7 @@ export const handler = async (event) => {
   } catch {
     return {
       statusCode: 400,
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({
         success: false,
         message: "Invalid JSON body",
@@ -60,7 +81,7 @@ export const handler = async (event) => {
   if (!productId || !Number.isInteger(quantity) || quantity <= 0) {
     return {
       statusCode: 400,
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({
         success: false,
         message: "Invalid product ID or quantity",
