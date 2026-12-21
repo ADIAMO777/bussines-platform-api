@@ -12,6 +12,12 @@
     <script src="/app.js" defer></script>
   </head>
   <body>
+    <div id="splash-screen" class="splash-screen" role="status" aria-label="Business Platform loading">
+      <div class="splash-brand" aria-hidden="true">
+        <span class="brand-mark">B</span>
+        <span>Business<span class="brand-light">Platform</span></span>
+      </div>
+    </div>
     <div class="page-shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="Business Platform home">
@@ -83,7 +89,20 @@
           </form>
         </section>
 
-        <p class="footnote">Order requests are acknowledged by the API but are not stored yet.</p>
+        <section class="history-card" aria-labelledby="history-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">RECENT ACTIVITY</p>
+              <h2 id="history-title">30-day order history</h2>
+            </div>
+            <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+          </div>
+          <div id="order-history" class="order-history" aria-live="polite">
+            <p class="empty-state">Loading orders…</p>
+          </div>
+        </section>
+
+        <p class="footnote">Orders are retained for 30 days.</p>
       </main>
     </div>
   </body>

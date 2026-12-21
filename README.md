@@ -9,8 +9,10 @@ The Express server also serves a small browser interface for checking API health
 - The web interface is available at `http://localhost:4000`.
 - `GET /api/health` returns a status message confirming that the API is running.
 - `POST /api/orders` accepts an order request with a `productId` and a positive integer `quantity`.
+- `GET /api/orders` returns orders created within the 30-day retention window.
+- The dashboard displays API status and recent order history.
 
-Orders are currently validated and acknowledged by the API; they are not saved to a database.
+Orders are trimmed to the latest 30-day window. Local Express data is retained while the server process runs. Netlify deployments use Netlify Blobs for persistent storage.
 
 ## Run locally
 
