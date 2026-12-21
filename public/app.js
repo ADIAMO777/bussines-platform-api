@@ -9,7 +9,7 @@ const splashScreen = document.querySelector("#splash-screen");
 
 window.setTimeout(() => {
   splashScreen.classList.add("is-hidden");
-}, 1500);
+}, 2500);
 
 async function checkApiHealth() {
   try {
