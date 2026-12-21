@@ -6,6 +6,8 @@ const orderFeedback = document.querySelector("#order-feedback");
 const orderHistory = document.querySelector("#order-history");
 const refreshButton = document.querySelector("#refresh-button");
 const splashScreen = document.querySelector("#splash-screen");
+const ORDER_REFRESH_INTERVAL_MS = 30_000;
+let isLoadingOrders = false;
 
 window.setTimeout(() => {
   splashScreen.classList.add("is-hidden");
@@ -31,6 +33,11 @@ async function checkApiHealth() {
 }
 
 async function loadOrders() {
+  if (isLoadingOrders) {
+    return;
+  }
+
+  isLoadingOrders = true;
   refreshButton.disabled = true;
   try {
     const response = await fetch("/api/orders");
@@ -42,6 +49,7 @@ async function loadOrders() {
   } catch (error) {
     orderHistory.innerHTML = `<p class="empty-state error">${error instanceof Error ? error.message : "Order history could not be loaded."}</p>`;
   } finally {
+    isLoadingOrders = false;
     refreshButton.disabled = false;
   }
 }
@@ -123,4 +131,14 @@ orderForm.addEventListener("submit", async (event) => {
 
 checkApiHealth();
 refreshButton.addEventListener("click", loadOrders);
+window.setInterval(() => {
+  if (!document.hidden) {
+    void loadOrders();
+  }
+}, ORDER_REFRESH_INTERVAL_MS);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    void loadOrders();
+  }
+});
 loadOrders();
